@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-PLUS planner</title>
+<meta name="claude:search" content="A calm calculator for professional and graduate students. Shows how much of school costs falls outside federal loan limits since Grad PLUS ended in July 2026, then compares Tiered Standard and income-based RAP repayment month by month using your expected income. Accessible, plain language, works offline. Also called a student loan gap calculator.">
+</head>
+<body>
+<a class="skip" href="#results">Skip to results</a>
+
+<header class="site">
+  <div class="wrap bar">
+    <p class="brand">Post-<b>PLUS</b> planner</p>
+    <div class="tools" role="group" aria-label="Display settings">
+      <button type="button" id="theme" class="ghost"></button>
+      <button type="button" id="big" class="ghost" aria-pressed="false">Larger text</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap intro" aria-labelledby="h1">
+    <h1 id="h1">How much of your school bill is not covered by federal loans?</h1>
+    <p>Since July 1, 2026, new medical, dental and law students can borrow up to $50,000 a year from the federal government. Grad PLUS, which used to cover the rest, is gone. Type your own numbers on the left. The page shows what is left over and what repaying it could look like.</p>
+    <p class="calm">Nothing you type leaves this page. No lender pays for it. It gives estimates, not advice.</p>
+  </section>
+
+  <div class="wrap layout">
+    <form id="inputs" class="panel stick" novalidate aria-labelledby="in-h">
+      <h2 id="in-h">Your numbers</h2>
+      <p class="note">These are example numbers. Replace them with yours. Any number you are unsure of can stay as it is for now.</p>
+    </form>
+
+    <div id="results" tabindex="-1" aria-labelledby="res-h">
+      <h2 id="res-h" class="sr">Your results</h2>
+      <p id="live" class="sr" role="status" aria-live="polite"></p>
+
+      <section class="panel hero" aria-labelledby="sum-h">
+        <h3 id="sum-h">What is left over</h3>
+        <p class="big" id="gap-num">$0</p>
+        <p id="gap-text" class="lead"></p>
+        <div class="comp" id="comp" role="img" aria-label=""></div>
+        <ul class="legend" id="comp-legend"></ul>
+      </section>
+
+      <section class="panel" aria-labelledby="yr-h">
+        <h3 id="yr-h">Who pays for each year</h3>
+        <p class="hint">Each bar is one year. Longer bars mean a higher bill. The table below has the same numbers.</p>
+        <div id="bars" aria-hidden="true"></div>
+        <div class="scroll"><table>
+          <caption class="sr">Cost and funding by year</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Cost</th><th scope="col">You bring</th><th scope="col">Federal loans</th><th scope="col">Not covered</th></tr></thead>
+          <tbody id="rows"></tbody>
+          <tfoot><tr id="foot"></tr></tfoot>
+        </table></div>
+      </section>
+
+      <section class="panel" aria-labelledby="rp-h">
+        <h3 id="rp-h">Two ways to repay your federal loans</h3>
+        <p class="hint" id="rp-intro">New federal loans start on the Tiered Standard plan unless you choose the income-based Repayment Assistance Plan (RAP). This compares them month by month, using the income you entered on the left.</p>
+        <div id="rp-body">
+          <div class="plans">
+            <article class="plan" aria-labelledby="ts-h">
+              <h4 id="ts-h">Tiered Standard</h4>
+              <p class="sub" id="ts-sub"></p>
+              <dl id="ts-dl"></dl>
+            </article>
+            <article class="plan" aria-labelledby="rap-h">
+              <h4 id="rap-h">Repayment Assistance Plan (RAP)</h4>
+              <p class="sub">Your payment follows your income. Unpaid interest is waived, and what is left after 30 years is forgiven.</p>
+              <dl id="rap-dl"></dl>
+            </article>
+          </div>
+          <p class="verdict" id="rp-verdict"></p>
+          <figure class="chartfig">
+            <figcaption id="chart-cap">Total paid over time on your federal loans</figcaption>
+            <ul class="legend" id="chart-legend"></ul>
+            <div id="chart"></div>
+          </figure>
+          <details>
+            <summary>Show the chart as a table</summary>
+            <div class="scroll"><table>
+              <caption class="sr">Total paid on federal loans by year</caption>
+              <thead><tr><th scope="col">After</th><th scope="col">Tiered Standard</th><th scope="col">RAP</th></tr></thead>
+              <tbody id="chart-rows"></tbody>
+            </table></div>
+          </details>
+          <p class="hint" id="private-note"></p>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="wi-h">
+        <h3 id="wi-h">What extra help could save</h3>
+        <p class="hint">Money you do not borrow removes the most expensive loan first, so the saving is usually bigger than the amount.</p>
+        <div class="field"><label for="extra">Extra help over the whole program</label><div class="control"><span class="aff" aria-hidden="true">$</span><input id="extra" type="text" inputmode="numeric" autocomplete="off" value="10,000"></div></div>
+        <p class="save" id="wi-save"></p>
+        <p id="wi-text"></p>
+      </section>
+
+      <section class="panel" aria-labelledby="nx-h">
+        <h3 id="nx-h">Next steps</h3>
+        <p>Once you have federal loans, the official <a href="https://studentaid.gov/repayment-calculator">Repayment Calculator</a> on studentaid.gov uses your real loan details when you log in, and it includes forgiveness programs like PSLF. This planner covers the part it does not: the money that falls outside the federal limit.</p>
+        <p>Your school's financial aid office can tell you how it classifies your program and what it expects you to borrow.</p>
+        <div class="row">
+          <button type="button" id="copy">Copy a summary</button>
+          <span id="copied" role="status" class="hint"></span>
+        </div>
+        <details><summary>Show the summary text</summary><pre id="sumtext"></pre></details>
+        <p id="early" hidden><a class="btn" id="early-link" href="#">Get a note when the rules change</a></p>
+      </section>
+
+      <section class="panel" aria-labelledby="as-h">
+        <h3 id="as-h">What this assumes</h3>
+        <ul class="plain">
+          <li><strong>Estimates, not financial advice.</strong> Check every number with your financial aid office and the official <a href="https://studentaid.gov/repayment-calculator">Repayment Calculator</a> before you borrow.</li>
+          <li><strong>Loan limits:</strong> $50,000 a year and $200,000 total for professional programs, $20,500 a year and $100,000 total for other graduate programs, and $257,500 across all your federal loans. Sources: <a href="https://finaid.georgetown.edu/?p=3444">Georgetown financial aid</a>, <a href="https://www.nelnetbank.com/learning-center/grad-plus-federal-loan-limits">Nelnet</a>.</li>
+          <li><strong>Which programs count as professional</strong> is still being worked out, including in court. Ask your school how it classifies yours.</li>
+          <li><strong>Federal rate:</strong> 8.07% is the 2026-27 rate for graduate unsubsidized loans, per <a href="https://www.cnbc.com/select/how-to-choose-a-graduate-student-loan/">CNBC Select</a>. Private rates are your own guess until you have a quote.</li>
+          <li><strong>Tiered Standard:</strong> 10, 15, 20 or 25 years depending on your balance when repayment starts. Source: <a href="https://edfinancial.studentaid.gov/lower-payment-options">Edfinancial</a>.</li>
+          <li><strong>RAP:</strong> 1% to 10% of income in $10,000 steps, minus $50 per dependent, $10 minimum, unpaid interest waived, a principal match of up to $50 a month, and forgiveness after 30 years. Source: <a href="https://edfinancial.studentaid.gov/RAP">Edfinancial</a>. This page treats your salary as your adjusted gross income.</li>
+          <li><strong>Interest:</strong> simple interest builds from each year's payout until payments start. Origination fees, forbearance during residency, PSLF, and taxes on forgiven balances are not modeled.</li>
+          <li>Rules and rates were checked in December 2026 and will change. This page is not connected to any lender or school and earns no fees.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="wrap site-foot">
+  <p>Made by a pre-med student who ran into this problem herself. Numbers stay in your browser.</p>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
