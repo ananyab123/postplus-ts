@@ -1,8 +1,6 @@
 # Post-PLUS planner
 
-A calm, accessible calculator for professional and graduate students. It shows how much of school costs falls outside the new federal loan limits (Grad PLUS ended July 1, 2026), then compares Tiered Standard and RAP repayment month by month using your expected income.
-
-Everything runs in the browser. There is no server and nothing is sent anywhere.
+A calm, accessible browser-native calculator for professional and graduate students that shows how much of school costs falls outside the new federal loan limits (Grad PLUS ended July 1, 2026), then compares Tiered Standard and RAP repayment month by month using your expected income.
 
 ## Run it locally (VS Code)
 
@@ -32,6 +30,4 @@ Other hosts work too: Netlify, Vercel and Cloudflare Pages all accept "build com
 
 The loan limits, interest rate, Tiered Standard tiers and RAP formula change with law and regulation. They live at the top of `src/calc.ts`. Recheck them against studentaid.gov every few months and update the tests.
 
-## Before real users
 
-Have someone qualified review the disclaimer wording. Add a payment or signup link by setting `EARLY_ACCESS_URL` in `src/main.ts`.
